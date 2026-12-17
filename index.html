@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070101">
+<meta name="description" content="Black Box — OSINT-проект: аналитика, цифровой след, проверка данных, закрытый контур.">
 <title>Black Box — OSINT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -33,7 +35,7 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 92px;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
 }
 
 #fx-canvas {
@@ -61,9 +63,7 @@ body {
 /* ВЕРХНИЙ БАННЕР */
 .entry-banner {
   position: relative;
-  background:
-    radial-gradient(circle at 80% 55%, rgba(255, 70, 0, 0.28), transparent 52%),
-    linear-gradient(135deg, rgba(34, 4, 4, 0.96), rgba(8, 0, 0, 0.98));
+  background: linear-gradient(135deg, rgba(34, 4, 4, 0.96), rgba(2, 1, 1, 1));
   border: 1px solid var(--accent-border);
   border-radius: 24px;
   padding: 40px 34px;
@@ -154,7 +154,8 @@ body {
   width: 100%;
   max-width: 390px;
   height: auto;
-  filter: drop-shadow(0 0 24px rgba(255, 45, 0, 0.75));
+  filter: drop-shadow(0 0 24px rgba(255, 45, 0, 0.55));
+  border-radius: 12px;
 }
 
 .flame {
@@ -445,25 +446,26 @@ body {
 }
 .copy-btn:hover { color: #fff; border-color: var(--accent-bright); }
 
-/* Нижняя навигация */
+/* Нижняя навигация — УВЕЛИЧЕНА */
 .bottom-nav {
-  position: fixed; left: 50%; bottom: 14px;
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  width: min(640px, calc(100% - 24px));
+  width: min(760px, calc(100% - 20px));
   background: rgba(18, 3, 3, 0.94);
   border: 1px solid var(--accent-border);
-  border-radius: 20px; padding: 8px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  border-radius: 24px; padding: 10px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
   z-index: 200; backdrop-filter: blur(16px);
   box-shadow: 0 12px 40px rgba(0,0,0,0.85), 0 0 30px rgba(255, 20, 20, 0.28);
 }
 .bottom-btn {
   border: 1px solid transparent; background: transparent;
-  color: var(--text-dim); padding: 11px 8px; border-radius: 14px;
+  color: var(--text-dim); padding: 18px 14px; border-radius: 18px;
   cursor: pointer; font-family: var(--mono);
-  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em;
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 58px;
   transition: all 0.22s ease;
 }
 .bottom-btn:hover { color: #fff; }
@@ -480,7 +482,7 @@ body {
 }
 
 #toast {
-  position: fixed; left: 50%; bottom: 86px;
+  position: fixed; left: 50%; bottom: 110px;
   transform: translateX(-50%);
   background: #220404; color: #ff6b6b;
   border: 1px solid var(--accent-bright);
@@ -527,9 +529,29 @@ body.owner-mode img[data-av-key] {
   .entry-subtext { margin: 4px auto 0; }
   .sketch-wrap { order: -1; }
   .sketch-svg { max-width: 310px; }
-  .bottom-btn { font-size: 0.7rem; padding: 10px 4px; }
+  .bottom-nav {
+    width: calc(100% - 16px);
+    padding: 8px;
+    gap: 8px;
+    border-radius: 22px;
+  }
+  .bottom-btn {
+    font-size: 0.82rem;
+    padding: 15px 6px;
+    min-height: 52px;
+    letter-spacing: 0.03em;
+  }
   .admins-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .admin-avatar-wrap, .admin-avatar { width: 74px; height: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -541,10 +563,10 @@ body.owner-mode img[data-av-key] {
 <!-- Секретная панель владельца (появляется только по #edit) -->
 <div id="ownerBar">
   <div class="ob-title">🔧 РЕЖИМ ВЛАДЕЛЬЦА: нажмите на любую аватарку, чтобы выбрать фото с телефона</div>
-  <div>Фото сожмутся автоматически. Потом скачайте <b>avatars.js</b> и загрузите его в GitHub рядом с index.html.</div>
+  <div>Фото сожмутся автоматически. Потом скачайте <b>index.html (с фото внутри)</b> и загрузите его в GitHub. Файл <b>avatars.js</b> можно скачать как резервную копию.</div>
   <div class="ob-actions">
-    <button type="button" id="btnDownloadAvatars">💾 Скачать avatars.js</button>
     <button type="button" id="btnDownloadHtml">🌐 Скачать index.html (с фото)</button>
+    <button type="button" id="btnDownloadAvatars">💾 Скачать avatars.js</button>
     <button type="button" id="btnClearAvatars">🔄 Сбросить</button>
     <button type="button" id="btnExitOwner" style="margin-left:auto;">✕ Выйти</button>
   </div>
@@ -564,7 +586,7 @@ body.owner-mode img[data-av-key] {
           <span class="link-word">ССЫЛКА</span>
         </div>
         <div class="entry-line"></div>
-        <a class="entry-btn" href="https://t.me/+BJ6e0qtcFroyYTFi" target="_blank" rel="noopener">
+        <a class="entry-btn" href="https://t.me/+BJ6e0qtcFroyYTFi" target="_blank" rel="noopener noreferrer">
           ВХОД НА КАНАЛ →
         </a>
         <p class="entry-subtext">
@@ -572,16 +594,12 @@ body.owner-mode img[data-av-key] {
         </p>
       </div>
 
-      <!-- Горящая дверь + человечек с бензином и зажигалкой -->
+      <!-- Горящая дверь + человечек. Фон — сплошной чёрный. -->
       <div class="sketch-wrap">
-        <svg class="sketch-svg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="sketch-svg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sketchTitle sketchDesc">
+          <title id="sketchTitle">Поджог двери</title>
+          <desc id="sketchDesc">Иллюстрация: человечек с канистрой бензина поджигает дверь зажигалкой.</desc>
           <defs>
-            <radialGradient id="fireAura" cx="38%" cy="58%" r="55%">
-              <stop offset="0%" stop-color="#ff8800" stop-opacity="0.65"/>
-              <stop offset="35%" stop-color="#ff2600" stop-opacity="0.38"/>
-              <stop offset="72%" stop-color="#7a0000" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#070101" stop-opacity="0"/>
-            </radialGradient>
             <linearGradient id="charredWood" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#2a0f0b"/>
               <stop offset="45%" stop-color="#160605"/>
@@ -617,7 +635,8 @@ body.owner-mode img[data-av-key] {
             </filter>
           </defs>
 
-          <ellipse cx="165" cy="185" rx="180" ry="120" fill="url(#fireAura)"/>
+          <rect width="430" height="330" fill="#000000"/>
+
           <path d="M18 286 Q130 274 250 282 T412 288" stroke="#3b0909" stroke-width="2" opacity="0.75"/>
           <ellipse cx="162" cy="282" rx="88" ry="13" fill="#240402" opacity="0.85"/>
           <ellipse cx="168" cy="282" rx="76" ry="9" fill="url(#gasLiquid)" opacity="0.85"/>
@@ -716,10 +735,10 @@ body.owner-mode img[data-av-key] {
 
     <div class="channel-strip">
       <div class="channel-strip-left">
-        <!-- Вшита твоя аватарка проекта (project) из файла -->
         <img class="mini-avatar"
           data-av-key="project"
-          src="data:image/jpeg;base64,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
+          decoding="async"
+          src="data:image/jpeg;base64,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
           data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.7' stroke-width='4' stroke-dasharray='7 6'/%3E%3Ctext x='100' y='126' font-size='74' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EBB%3C/text%3E%3C/svg%3E"
           onerror="this.onerror=null;this.src=this.dataset.fallback;"
           alt="Black Box">
@@ -731,9 +750,8 @@ body.owner-mode img[data-av-key] {
       <div class="strip-tag">STATUS: ONLINE</div>
     </div>
 
-    <!-- Переходники: только чат и поддержка -->
     <div class="links-grid">
-      <a class="nav-card" href="https://t.me/+bn5SDW6pTC9mNDVi" target="_blank" rel="noopener">
+      <a class="nav-card" href="https://t.me/+bn5SDW6pTC9mNDVi" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="nav-card-top"><span>ЧАТ</span><span>Encrypted</span></div>
           <h3>Общий чат / Комьюнити</h3>
@@ -742,7 +760,7 @@ body.owner-mode img[data-av-key] {
         <span class="nav-card-go">Войти в чат →</span>
       </a>
 
-      <a class="nav-card" href="https://t.me/osintbykm" target="_blank" rel="noopener">
+      <a class="nav-card" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="nav-card-top"><span>ПОДДЕРЖКА</span><span>Владелец</span></div>
           <h3>Связь с владельцем @osintbykm</h3>
@@ -754,7 +772,7 @@ body.owner-mode img[data-av-key] {
 
     <div class="stats">
       <div class="stat"><div class="stat-value">1</div><div class="stat-label">Владелец</div></div>
-      <div class="stat"><div class="stat-value">12</div><div class="stat-label">Админов</div></div>
+      <div class="stat"><div class="stat-value" id="adminsStat">13</div><div class="stat-label">Админов</div></div>
       <div class="stat"><div class="stat-value">4</div><div class="stat-label">Услуги</div></div>
       <div class="stat"><div class="stat-value">24/7</div><div class="stat-label">Приём заявок</div></div>
     </div>
@@ -773,7 +791,7 @@ body.owner-mode img[data-av-key] {
         <div class="price-tag">15$</div>
         <div class="price-title">Деанон-мониторинг</div>
         <div class="price-desc">Полный сбор информации на личность, и ведём цифровой след за человеком на различных платформах, включая Telegram.</div>
-        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener">Заказать у @osintbykm →</a>
+        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">Заказать у @osintbykm →</a>
       </div>
 
       <div class="price-card">
@@ -782,7 +800,7 @@ body.owner-mode img[data-av-key] {
         <div class="price-title">Анализ цифрового следа</div>
         <div class="price-desc">Разовый или периодический аудит того, что о человеке можно найти в открытых источниках.
 Отчёт: где какие данные «светятся», какие риски (утечки, старые аккаунты, компромат и т.д.).</div>
-        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener">Заказать у @osintbykm →</a>
+        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">Заказать у @osintbykm →</a>
       </div>
 
       <div class="price-card">
@@ -791,7 +809,7 @@ body.owner-mode img[data-av-key] {
         <div class="price-title">Админ в канале</div>
         <div class="price-desc">Получение прав администратора в указанном канале/чате.
 Быстро, конфиденциально, с проверкой.</div>
-        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener">Заказать у @osintbykm →</a>
+        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">Заказать у @osintbykm →</a>
       </div>
 
       <div class="price-card">
@@ -800,7 +818,7 @@ body.owner-mode img[data-av-key] {
         <div class="price-title">Реклама</div>
         <div class="price-desc">Размещение рекламных материалов в канале и чате.
 Цена и условия зависят от объёма и формата.</div>
-        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener">Обсудить с @osintbykm →</a>
+        <a class="price-btn" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">Обсудить с @osintbykm →</a>
       </div>
     </div>
 
@@ -818,7 +836,7 @@ body.owner-mode img[data-av-key] {
   <section id="view-admins" class="view">
     <div class="section-header">
       <h2><span>Состав проекта</span></h2>
-      <div class="sub" id="adminsCount">13 участников</div>
+      <div class="sub" id="adminsCount">14 участников</div>
     </div>
 
     <!-- Владелец -->
@@ -828,6 +846,7 @@ body.owner-mode img[data-av-key] {
         <img class="admin-avatar" style="width:84px;height:84px;"
           data-av-key="osintbykm"
           src="osintbykm.jpg"
+          decoding="async"
           data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.6' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EА%3C/text%3E%3C/svg%3E"
           onerror="this.onerror=null;this.src=this.dataset.fallback;"
           alt="Аномалия">
@@ -837,14 +856,14 @@ body.owner-mode img[data-av-key] {
         <div class="owner-nick">Аномалия</div>
         <div class="owner-desc">Создатель и главный владелец OSINT-проекта Black Box. Связь по всем вопросам и заказам.</div>
         <div class="admin-actions" style="justify-content:flex-start;">
-          <a class="admin-link" href="https://t.me/osintbykm" target="_blank" rel="noopener">✈ @osintbykm</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@osintbykm')">📋 Копировать</button>
+          <a class="admin-link" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">✈ @osintbykm</a>
+          <button class="copy-btn" type="button" data-copy="@osintbykm" aria-label="Копировать @osintbykm">📋 Копировать</button>
         </div>
       </div>
     </div>
 
     <div class="search-wrap">
-      <input id="adminSearch" class="search-input" type="text" placeholder="Поиск по нику или @юзернейму...">
+      <input id="adminSearch" class="search-input" type="text" placeholder="Поиск по нику или @юзернейму..." aria-label="Поиск по админам">
     </div>
 
     <div id="adminsGrid" class="admins-grid">
@@ -855,6 +874,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="skembler"
             src="skembler.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="skembler">
@@ -862,8 +882,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">skembler</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/skembler" target="_blank" rel="noopener">✈ @skembler</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@skembler')">📋</button>
+          <a class="admin-link" href="https://t.me/skembler" target="_blank" rel="noopener noreferrer">✈ @skembler</a>
+          <button class="copy-btn" type="button" data-copy="@skembler" aria-label="Копировать @skembler">📋</button>
         </div>
       </div>
 
@@ -873,6 +893,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="tixub"
             src="tixub.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EM%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="manifest">
@@ -880,8 +901,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">manifest</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/tixub" target="_blank" rel="noopener">✈ @tixub</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@tixub')">📋</button>
+          <a class="admin-link" href="https://t.me/tixub" target="_blank" rel="noopener noreferrer">✈ @tixub</a>
+          <button class="copy-btn" type="button" data-copy="@tixub" aria-label="Копировать @tixub">📋</button>
         </div>
       </div>
 
@@ -891,6 +912,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="traxalsia"
             src="traxalsia.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EЧ%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="човхуевич">
@@ -898,8 +920,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">човхуевич</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/traxalsia" target="_blank" rel="noopener">✈ @traxalsia</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@traxalsia')">📋</button>
+          <a class="admin-link" href="https://t.me/traxalsia" target="_blank" rel="noopener noreferrer">✈ @traxalsia</a>
+          <button class="copy-btn" type="button" data-copy="@traxalsia" aria-label="Копировать @traxalsia">📋</button>
         </div>
       </div>
 
@@ -909,6 +931,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="scam2eu"
             src="scam2eu.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="skaz">
@@ -916,8 +939,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">skaz</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/scam2eu" target="_blank" rel="noopener">✈ @scam2eu</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@scam2eu')">📋</button>
+          <a class="admin-link" href="https://t.me/scam2eu" target="_blank" rel="noopener noreferrer">✈ @scam2eu</a>
+          <button class="copy-btn" type="button" data-copy="@scam2eu" aria-label="Копировать @scam2eu">📋</button>
         </div>
       </div>
 
@@ -927,6 +950,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="hakelo"
             src="hakelo.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EЕ%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="екстази">
@@ -934,8 +958,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">екстази</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/hakelo" target="_blank" rel="noopener">✈ @hakelo</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@hakelo')">📋</button>
+          <a class="admin-link" href="https://t.me/hakelo" target="_blank" rel="noopener noreferrer">✈ @hakelo</a>
+          <button class="copy-btn" type="button" data-copy="@hakelo" aria-label="Копировать @hakelo">📋</button>
         </div>
       </div>
 
@@ -945,6 +969,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="swatrz"
             src="swatrz.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EМ%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="ментовский">
@@ -952,8 +977,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">ментовский</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/swatrz" target="_blank" rel="noopener">✈ @swatrz</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@swatrz')">📋</button>
+          <a class="admin-link" href="https://t.me/swatrz" target="_blank" rel="noopener noreferrer">✈ @swatrz</a>
+          <button class="copy-btn" type="button" data-copy="@swatrz" aria-label="Копировать @swatrz">📋</button>
         </div>
       </div>
 
@@ -963,6 +988,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="tulhe"
             src="tulhe.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="signal">
@@ -970,8 +996,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">signal</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/tulhe" target="_blank" rel="noopener">✈ @tulhe</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@tulhe')">📋</button>
+          <a class="admin-link" href="https://t.me/tulhe" target="_blank" rel="noopener noreferrer">✈ @tulhe</a>
+          <button class="copy-btn" type="button" data-copy="@tulhe" aria-label="Копировать @tulhe">📋</button>
         </div>
       </div>
 
@@ -981,6 +1007,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="fakegodeclips"
             src="fakegodeclips.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EE%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="eclipc">
@@ -988,8 +1015,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">eclipc</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/fakegodeclips" target="_blank" rel="noopener">✈ @fakegodeclips</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@fakegodeclips')">📋</button>
+          <a class="admin-link" href="https://t.me/fakegodeclips" target="_blank" rel="noopener noreferrer">✈ @fakegodeclips</a>
+          <button class="copy-btn" type="button" data-copy="@fakegodeclips" aria-label="Копировать @fakegodeclips">📋</button>
         </div>
       </div>
 
@@ -999,6 +1026,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="allahvalidation"
             src="allahvalidation.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EВ%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="валидация">
@@ -1006,8 +1034,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">валидация</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/allahvalidation" target="_blank" rel="noopener">✈ @allahvalidation</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@allahvalidation')">📋</button>
+          <a class="admin-link" href="https://t.me/allahvalidation" target="_blank" rel="noopener noreferrer">✈ @allahvalidation</a>
+          <button class="copy-btn" type="button" data-copy="@allahvalidation" aria-label="Копировать @allahvalidation">📋</button>
         </div>
       </div>
 
@@ -1017,6 +1045,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="svatlles"
             src="svatlles.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EG%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="god">
@@ -1024,8 +1053,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">god</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/svatlles" target="_blank" rel="noopener">✈ @svatlles</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@svatlles')">📋</button>
+          <a class="admin-link" href="https://t.me/svatlles" target="_blank" rel="noopener noreferrer">✈ @svatlles</a>
+          <button class="copy-btn" type="button" data-copy="@svatlles" aria-label="Копировать @svatlles">📋</button>
         </div>
       </div>
 
@@ -1035,6 +1064,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="anonsface"
             src="anonsface.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3EA%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="anonfase">
@@ -1042,8 +1072,8 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">anonfase</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/anonsface" target="_blank" rel="noopener">✈ @anonsface</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@anonsface')">📋</button>
+          <a class="admin-link" href="https://t.me/anonsface" target="_blank" rel="noopener noreferrer">✈ @anonsface</a>
+          <button class="copy-btn" type="button" data-copy="@anonsface" aria-label="Копировать @anonsface">📋</button>
         </div>
       </div>
 
@@ -1053,6 +1083,7 @@ body.owner-mode img[data-av-key] {
           <img class="admin-avatar"
             data-av-key="foundrylabs"
             src="foundrylabs.jpg"
+            loading="lazy" decoding="async"
             data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ER%3C/text%3E%3C/svg%3E"
             onerror="this.onerror=null;this.src=this.dataset.fallback;"
             alt="razlor">
@@ -1060,8 +1091,27 @@ body.owner-mode img[data-av-key] {
         <div class="admin-nickname">razlor</div>
         <div class="admin-desc">Администратор Black Box</div>
         <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/foundrylabs" target="_blank" rel="noopener">✈ @foundrylabs</a>
-          <button class="copy-btn" type="button" onclick="copyHandle('@foundrylabs')">📋</button>
+          <a class="admin-link" href="https://t.me/foundrylabs" target="_blank" rel="noopener noreferrer">✈ @foundrylabs</a>
+          <button class="copy-btn" type="button" data-copy="@foundrylabs" aria-label="Копировать @foundrylabs">📋</button>
+        </div>
+      </div>
+
+      <!-- trace -->
+      <div class="admin-card" data-search="trace @traceful">
+        <div class="admin-avatar-wrap"><div class="admin-ring"></div>
+          <img class="admin-avatar"
+            data-av-key="traceful"
+            src="traceful.jpg"
+            loading="lazy" decoding="async"
+            data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ET%3C/text%3E%3C/svg%3E"
+            onerror="this.onerror=null;this.src=this.dataset.fallback;"
+            alt="trace">
+        </div>
+        <div class="admin-nickname">trace</div>
+        <div class="admin-desc">Администратор Black Box</div>
+        <div class="admin-actions">
+          <a class="admin-link" href="https://t.me/traceful" target="_blank" rel="noopener noreferrer">✈ @traceful</a>
+          <button class="copy-btn" type="button" data-copy="@traceful" aria-label="Копировать @traceful">📋</button>
         </div>
       </div>
 
@@ -1072,12 +1122,12 @@ body.owner-mode img[data-av-key] {
 </main>
 
 <nav class="bottom-nav" aria-label="Разделы сайта">
-  <button class="bottom-btn active" data-target="view-links">Переходники</button>
-  <button class="bottom-btn" data-target="view-services">Услуги</button>
-  <button class="bottom-btn" data-target="view-admins">Админы</button>
+  <button class="bottom-btn active" data-target="view-links" type="button" aria-pressed="true">Переходники</button>
+  <button class="bottom-btn" data-target="view-services" type="button" aria-pressed="false">Услуги</button>
+  <button class="bottom-btn" data-target="view-admins" type="button" aria-pressed="false">Админы</button>
 </nav>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script src="avatars.js" onerror="void 0"></script>
 
@@ -1085,9 +1135,13 @@ body.owner-mode img[data-av-key] {
 document.querySelectorAll('.bottom-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.target;
-    document.querySelectorAll('.bottom-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.bottom-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
     const view = document.getElementById(target);
     if (view) view.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1115,12 +1169,38 @@ window.copyHandle = async function(handle) {
   }
 };
 
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.copy-btn[data-copy]');
+  if (!btn) return;
+  e.preventDefault();
+  window.copyHandle(btn.dataset.copy);
+});
+
+const adminsGrid = document.getElementById('adminsGrid');
+const ownerCard = document.querySelector('.owner-card');
+const adminsCountEl = document.getElementById('adminsCount');
+const adminsStatEl = document.getElementById('adminsStat');
+const adminCards = Array.from(adminsGrid.querySelectorAll('.admin-card'));
+const totalParticipants = adminCards.length + (ownerCard ? 1 : 0);
+
+if (adminsCountEl) adminsCountEl.textContent = totalParticipants + ' участников';
+if (adminsStatEl) adminsStatEl.textContent = adminCards.length;
+
 document.getElementById('adminSearch').addEventListener('input', function() {
   const q = this.value.trim().toLowerCase();
-  document.querySelectorAll('#adminsGrid .admin-card').forEach(card => {
+  let visible = 0;
+  const allCards = ownerCard ? [ownerCard, ...adminCards] : adminCards;
+  allCards.forEach(card => {
     const hay = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
-    card.style.display = (!q || hay.includes(q)) ? '' : 'none';
+    const match = !q || hay.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
   });
+  if (adminsCountEl) {
+    adminsCountEl.textContent = q
+      ? (visible + ' из ' + totalParticipants)
+      : (totalParticipants + ' участников');
+  }
 });
 
 window.AVATARS = window.AVATARS || {};
@@ -1215,14 +1295,24 @@ document.getElementById('btnDownloadAvatars').addEventListener('click', () => {
 
 document.getElementById('btnDownloadHtml').addEventListener('click', () => {
   const clone = document.documentElement.cloneNode(true);
+
   const bar = clone.querySelector('#ownerBar');
   if (bar) bar.remove();
+
   clone.querySelectorAll('img[data-av-key]').forEach(img => {
     const k = img.getAttribute('data-av-key');
     if (window.AVATARS[k]) {
       img.setAttribute('src', window.AVATARS[k]);
     }
   });
+
+  const extScript = clone.querySelector('script[src="avatars.js"]');
+  if (extScript) {
+    extScript.removeAttribute('src');
+    extScript.removeAttribute('onerror');
+    extScript.textContent = 'window.AVATARS = ' + JSON.stringify(window.AVATARS) + ';';
+  }
+
   const html = '<!DOCTYPE html>\n' + clone.outerHTML;
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -1245,6 +1335,10 @@ document.getElementById('btnExitOwner').addEventListener('click', () => {
 });
 
 (function initFX() {
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
   const canvas = document.getElementById('fx-canvas');
   const ctx = canvas.getContext('2d');
   let cols, drops, particles;
@@ -1304,13 +1398,21 @@ document.getElementById('btnExitOwner').addEventListener('click', () => {
     }
 
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   }
+
+  let rafId = null;
+  function startFX() { if (rafId === null) rafId = requestAnimationFrame(draw); }
+  function stopFX()  { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
 
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
-  draw();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopFX(); else startFX();
+  });
+
+  startFX();
 })();
 </script>
 </body>
-  </html>
+                </html>
