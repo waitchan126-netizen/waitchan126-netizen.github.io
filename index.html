@@ -49,7 +49,6 @@ body {
   position: relative; z-index: 1;
 }
 
-/* HERO */
 .hero {
   margin-top: 16px; padding: 42px 26px 32px;
   background: var(--panel);
@@ -158,7 +157,6 @@ body {
   text-transform: uppercase; letter-spacing: 0.08em;
 }
 
-/* Разделы */
 .sections {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 18px; margin: 26px 0;
@@ -183,7 +181,6 @@ body {
 .section-card h2 { font-size: 1.14rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
 .section-card p { color: var(--text-dim); font-size: 0.93rem; white-space: pre-line; }
 
-/* Прайс */
 .pricing-section { margin: 34px 0 10px; }
 .section-head {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -240,7 +237,6 @@ body {
 }
 .price-btn:hover { background: var(--accent); color: #05080c; box-shadow: 0 0 20px rgba(0,255,157,0.35); }
 
-/* Администрация */
 .admins-head {
   display: flex; justify-content: space-between; align-items: baseline;
   margin: 38px 0 14px; padding-bottom: 12px;
@@ -321,123 +317,10 @@ body {
 .copy-btn:hover { color: #fff; border-color: var(--accent-border); }
 
 .footer {
-  text-align: center; padding: 34px 16px 72px;
+  text-align: center; padding: 34px 16px 40px;
   color: var(--text-muted); font-size: 0.8rem;
   border-top: 1px solid var(--border); margin-top: 42px;
 }
-
-.edit-fab {
-  position: fixed; bottom: 22px; right: 22px;
-  width: 54px; height: 54px; border-radius: 16px;
-  background: var(--panel); border: 1px solid var(--accent-border);
-  color: var(--accent); font-size: 1.3rem; cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(0,255,157,0.18);
-  z-index: 100; display: flex; align-items: center; justify-content: center;
-  transition: all 0.2s ease; backdrop-filter: blur(10px);
-}
-.edit-fab:hover { background: var(--accent); color: #05080c; transform: scale(1.06); }
-
-/* Тост */
-.toast {
-  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
-  background: #0c1a14; color: var(--accent); border: 1px solid var(--accent-border);
-  padding: 11px 18px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 999;
-  opacity: 0; pointer-events: none; transition: all 0.28s ease;
-  font-family: var(--mono);
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* Редактор */
-.editor-overlay {
-  position: fixed; inset: 0; background: rgba(5,8,12,0.97);
-  z-index: 500; overflow-y: auto; display: none;
-  backdrop-filter: blur(8px);
-}
-.editor-overlay.open { display: block; }
-.editor-box { max-width: 920px; margin: 0 auto; padding: 18px; min-height: 100vh; }
-.editor-top {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 0; margin-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; background: rgba(5,8,12,0.97); z-index: 10;
-}
-.editor-top h2 { font-size: 1.05rem; color: var(--accent); }
-.editor-actions { display: flex; align-items: center; gap: 10px; }
-.saved { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); opacity: 0; transition: opacity 0.3s; }
-.saved.show { opacity: 1; }
-.close-btn {
-  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-  color: #fff; padding: 8px 14px; border-radius: 10px;
-  cursor: pointer; font-size: 0.85rem; font-weight: 600;
-}
-.tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 18px; padding-bottom: 4px; }
-.tab {
-  padding: 9px 14px; border-radius: 10px; white-space: nowrap;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-  color: var(--text-dim); font-size: 0.82rem; font-weight: 600; cursor: pointer;
-}
-.tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-.pane { display: none; }
-.pane.active { display: block; }
-.form-group { margin-bottom: 15px; }
-.form-group label { display: block; margin-bottom: 6px; color: var(--text-dim); font-size: 0.82rem; font-weight: 600; }
-.form-group input[type="text"], .form-group textarea {
-  width: 100%; padding: 11px 13px;
-  background: #0a1016; border: 1px solid var(--border);
-  border-radius: 10px; color: #fff; font-size: 0.94rem; font-family: inherit;
-}
-.form-group textarea { min-height: 82px; resize: vertical; }
-.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
-
-input[type="file"] {
-  display: block; width: 100%; margin-top: 8px;
-  color: var(--text-dim); font-family: var(--mono); font-size: 0.78rem;
-  background: #0a1016; border: 1px dashed var(--accent-border);
-  border-radius: 10px; padding: 9px; cursor: pointer;
-}
-input[type="file"]::file-selector-button {
-  background: var(--accent-soft); border: 1px solid var(--accent-border);
-  color: var(--accent); padding: 6px 11px; border-radius: 6px;
-  font-family: var(--mono); font-weight: 700; font-size: 0.75rem;
-  cursor: pointer; margin-right: 10px;
-}
-
-.btn {
-  padding: 10px 16px; border-radius: 10px; cursor: pointer;
-  font-size: 0.84rem; font-weight: 700; border: 1px solid transparent;
-  display: inline-flex; align-items: center; gap: 6px; justify-content: center;
-}
-.btn-primary { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-.btn-secondary { background: rgba(255,255,255,0.05); color: #fff; border-color: var(--border); }
-.btn-danger { background: rgba(239,68,68,0.14); color: #f87171; border-color: rgba(239,68,68,0.35); }
-.btn-sm { padding: 6px 9px; font-size: 0.78rem; }
-.item {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px; padding: 16px; margin-bottom: 14px;
-}
-.item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.item-title { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
-.item-btns { display: flex; gap: 6px; }
-.photo-line { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.photo-thumb {
-  width: 54px; height: 54px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--accent-border);
-  background: #0a1016; flex-shrink: 0;
-}
-.hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
-.add-btn {
-  width: 100%; padding: 13px; border-radius: 12px;
-  background: var(--accent-soft); border: 1px dashed var(--accent-border);
-  color: var(--accent); font-weight: 700; font-size: 0.85rem; cursor: pointer;
-}
-.step-box {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px; margin-bottom: 16px;
-  color: var(--text-dim); font-size: 0.88rem;
-}
-.step-box ol { padding-left: 18px; line-height: 1.9; }
-.empty { text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; }
 
 @media (max-width: 600px) {
   .wrap { padding: 12px; }
@@ -461,7 +344,6 @@ input[type="file"]::file-selector-button {
       <div class="avatar-halo"></div>
       <div class="avatar-ring"></div>
       <div class="avatar-ring two"></div>
-      <!-- Встроенная SVG-аватарка: никогда не ломается -->
       <img id="channelAvatar" class="avatar"
         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.5' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ccircle cx='100' cy='100' r='58' fill='none' stroke='%2300ff9d' stroke-opacity='.25' stroke-width='2'/%3E%3Ctext x='100' y='122' font-size='64' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EBB%3C/text%3E%3C/svg%3E"
         alt="Black Box">
@@ -470,11 +352,14 @@ input[type="file"]::file-selector-button {
     <div class="channel-sub">OSINT • Аналитика • Открытые источники</div>
     <p id="channelDescription" class="channel-description">Независимый OSINT-проект Black Box.
 Анализ открытых источников, цифровой след, проверка информации и мониторинг событий без лишнего шума.</p>
+
+    <!-- ССЫЛКИ НА КАНАЛ / ЧАТ / ПОДДЕРЖКУ — ЗАМЕНИТЕ НА СВОИ -->
     <div id="links" class="links">
-      <a class="link-btn" href="https://t.me/your_channel" target="_blank" rel="noopener">Канал</a>
-      <a class="link-btn chat" href="https://t.me/your_chat" target="_blank" rel="noopener">Чат</a>
-      <a class="link-btn support" href="https://t.me/your_support" target="_blank" rel="noopener">Поддержка</a>
+      <a class="link-btn" href="https://t.me/BlackBox_OSINT" target="_blank" rel="noopener">Канал</a>
+      <a class="link-btn chat" href="https://t.me/BlackBox_Chat" target="_blank" rel="noopener">Чат</a>
+      <a class="link-btn support" href="https://t.me/BlackBox_Support" target="_blank" rel="noopener">Поддержка</a>
     </div>
+
     <div id="stats" class="stats">
       <div class="stat"><div class="stat-value">13</div><div class="stat-label">Админов</div></div>
       <div class="stat"><div class="stat-value">02</div><div class="stat-label">Разделов</div></div>
@@ -482,7 +367,6 @@ input[type="file"]::file-selector-button {
     </div>
   </header>
 
-  <!-- Разделы сразу в HTML -->
   <section id="sections" class="sections">
     <div class="section-card">
       <h2>О проекте</h2>
@@ -498,7 +382,6 @@ input[type="file"]::file-selector-button {
     </div>
   </section>
 
-  <!-- Прайс сразу в HTML -->
   <section id="pricingSection" class="pricing-section">
     <div class="section-head">
       <h2>Прайс услуг</h2>
@@ -509,24 +392,23 @@ input[type="file"]::file-selector-button {
         <div class="price-tag">10$</div>
         <div class="price-title">Полный деанон личности</div>
         <div class="price-desc">Комплексный OSINT-разбор по открытым источникам и цифровым следам. Сроки и детали обсуждаются индивидуально.</div>
-        <a class="price-btn" href="https://t.me/your_support" target="_blank" rel="noopener">Заказать / Связь →</a>
+        <a class="price-btn" href="https://t.me/BlackBox_Support" target="_blank" rel="noopener">Заказать / Связь →</a>
       </div>
       <div class="price-card">
         <div class="price-tag">2$</div>
         <div class="price-title">Админ в канале</div>
         <div class="price-desc">Получение прав администратора в указанном канале/чате. Быстро и конфиденциально.</div>
-        <a class="price-btn" href="https://t.me/your_support" target="_blank" rel="noopener">Заказать / Связь →</a>
+        <a class="price-btn" href="https://t.me/BlackBox_Support" target="_blank" rel="noopener">Заказать / Связь →</a>
       </div>
       <div class="price-card">
         <div class="price-tag">Договорная</div>
         <div class="price-title">Реклама</div>
         <div class="price-desc">Размещение рекламных материалов в канале и чате. Цена и условия зависят от объёма и формата.</div>
-        <a class="price-btn" href="https://t.me/your_support" target="_blank" rel="noopener">Заказать / Связь →</a>
+        <a class="price-btn" href="https://t.me/BlackBox_Support" target="_blank" rel="noopener">Заказать / Связь →</a>
       </div>
     </div>
   </section>
 
-  <!-- Администрация сразу в HTML -->
   <section id="adminsSection" class="admins-section">
     <div class="admins-head">
       <h2>Администрация</h2>
@@ -536,7 +418,6 @@ input[type="file"]::file-selector-button {
       <input id="adminSearch" class="search-input" type="text" placeholder="Поиск по нику или @юзернейму...">
     </div>
     <div id="adminsGrid" class="admins-grid">
-      <!-- 1. Аномалия -->
       <div class="admin-card" data-search="аномалия @osintbykm">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EА%3C/text%3E%3C/svg%3E" alt="Аномалия">
@@ -548,7 +429,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@osintbykm')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 2. manifest -->
       <div class="admin-card" data-search="manifest @tixub">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EM%3C/text%3E%3C/svg%3E" alt="manifest">
@@ -560,7 +440,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@tixub')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 3. skembler -->
       <div class="admin-card" data-search="skembler @skembler">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" alt="skembler">
@@ -572,7 +451,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@skembler')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 4. човхуевич -->
       <div class="admin-card" data-search="човхуевич @traxalsia">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EЧ%3C/text%3E%3C/svg%3E" alt="човхуевич">
@@ -584,7 +462,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@traxalsia')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 5. skaz -->
       <div class="admin-card" data-search="skaz @scam2eu">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" alt="skaz">
@@ -596,7 +473,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@scam2eu')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 6. екстази -->
       <div class="admin-card" data-search="екстази @hakelo">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EЕ%3C/text%3E%3C/svg%3E" alt="екстази">
@@ -608,7 +484,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@hakelo')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 7. ментовский -->
       <div class="admin-card" data-search="ментовский @swatrz">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EМ%3C/text%3E%3C/svg%3E" alt="ментовский">
@@ -620,7 +495,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@swatrz')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 8. signal -->
       <div class="admin-card" data-search="signal @tulhe">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" alt="signal">
@@ -632,7 +506,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@tulhe')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 9. eclipc -->
       <div class="admin-card" data-search="eclipc @fakegodeclips">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EE%3C/text%3E%3C/svg%3E" alt="eclipc">
@@ -644,7 +517,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@fakegodeclips')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 10. валидация -->
       <div class="admin-card" data-search="валидация @allahvalidation">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EВ%3C/text%3E%3C/svg%3E" alt="валидация">
@@ -656,7 +528,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@allahvalidation')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 11. god -->
       <div class="admin-card" data-search="god @svatlles">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EG%3C/text%3E%3C/svg%3E" alt="god">
@@ -668,7 +539,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@svatlles')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 12. anonfase -->
       <div class="admin-card" data-search="anonfase @anonsface">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EA%3C/text%3E%3C/svg%3E" alt="anonfase">
@@ -680,7 +550,6 @@ input[type="file"]::file-selector-button {
           <button class="copy-btn" type="button" onclick="copyHandle('@anonsface')" title="Скопировать">📋</button>
         </div>
       </div>
-      <!-- 13. мила мирная -->
       <div class="admin-card" data-search="мила мирная @zadeanonila">
         <div class="admin-avatar-wrap"><div class="admin-ring"></div>
           <img class="admin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%230a1016'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%2300ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%2300ff9d' font-family='monospace' font-weight='700'%3EМ%3C/text%3E%3C/svg%3E" alt="мила мирная">
@@ -695,227 +564,111 @@ input[type="file"]::file-selector-button {
     </div>
   </section>
 
-  <footer class="footer">© <span id="year">2026</span> Black Box • OSINT</footer>
+  <footer class="footer">© 2026 Black Box • OSINT</footer>
 </main>
 
-<button class="edit-fab" id="editBtn" title="Редактировать">✎</button>
-<div class="toast" id="toast"></div>
-
-<div class="editor-overlay" id="editor">
-  <div class="editor-box">
-    <div class="editor-top">
-      <h2>Настройки сайта</h2>
-      <div class="editor-actions">
-        <span class="saved" id="saveIndicator">✓ Сохранено</span>
-        <button class="close-btn" id="closeEditor">✕ Закрыть</button>
-      </div>
-    </div>
-    <div class="tabs">
-      <button class="tab active" data-tab="photos">Фото</button>
-      <button class="tab" data-tab="channel">Канал</button>
-      <button class="tab" data-tab="sections">Разделы</button>
-      <button class="tab" data-tab="pricing">💲 Прайс</button>
-      <button class="tab" data-tab="admins">Админы</button>
-      <button class="tab" data-tab="links">Ссылки</button>
-      <button class="tab" data-tab="data">Экспорт</button>
-    </div>
-    <div class="pane active" data-pane="photos">
-      <p class="hint" style="margin-bottom:14px;">
-        В обычном браузере (Chrome/Safari) можно загрузить фото с телефона или вставить ссылку. Если открываете во встроенном просмотрщике — скрипты могут быть заблокированы.
-      </p>
-      <div id="photoList"></div>
-    </div>
-    <div class="pane" data-pane="channel">
-      <div class="form-group">
-        <label>Аватар канала</label>
-        <div class="photo-line">
-          <img id="chPreview" class="photo-thumb" src="">
-          <input type="text" id="chAvatarUrl" placeholder="URL картинки" style="flex:1;">
-        </div>
-        <input type="file" accept="image/*" onchange="uploadChannelFile(event)">
-      </div>
-      <div class="form-group"><label>Название канала</label><input type="text" id="chName"></div>
-      <div class="form-group"><label>Описание</label><textarea id="chDesc"></textarea></div>
-      <div class="form-group"><label>Акцентный цвет</label><div id="presets" style="display:flex;gap:10px;flex-wrap:wrap;"></div></div>
-    </div>
-    <div class="pane" data-pane="sections">
-      <div id="sectionsEditor"></div>
-      <button class="add-btn" id="addSection">+ Добавить раздел</button>
-    </div>
-    <div class="pane" data-pane="pricing">
-      <div id="pricingEditor"></div>
-      <button class="add-btn" id="addPrice">+ Добавить услугу</button>
-    </div>
-    <div class="pane" data-pane="admins">
-      <div id="adminsEditor"></div>
-      <button class="add-btn" id="addAdmin">+ Добавить админа</button>
-    </div>
-    <div class="pane" data-pane="links">
-      <div class="form-group"><label>Ссылка на канал</label><input type="text" id="lnkChannel"></div>
-      <div class="form-group"><label>Ссылка на чат</label><input type="text" id="lnkChat"></div>
-      <div class="form-group"><label>Поддержка / связь для заказа</label><input type="text" id="lnkSupport"></div>
-    </div>
-    <div class="pane" data-pane="data">
-      <div class="step-box">
-        <b style="color:var(--accent);">Как обновить сайт на GitHub Pages:</b>
-        <ol>
-          <li>Нажмите «Скачать готовый index.html».</li>
-          <li>Загрузите его в репозиторий вместо старого index.html.</li>
-          <li>Подождите 1–2 минуты и обновите сайт.</li>
-        </ol>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
-        <button class="btn btn-primary" id="exportHtmlBtn">🌐 Скачать готовый index.html</button>
-        <button class="btn btn-secondary" id="exportBtn">💾 Скачать data.js</button>
-        <button class="btn btn-secondary" id="copyBtn">📋 Копировать JSON</button>
-        <button class="btn btn-danger" id="resetBtn">🔄 Сбросить</button>
-      </div>
-      <div class="form-group">
-        <label>Импорт JSON / data.js</label>
-        <textarea id="importBox" placeholder="Вставьте содержимое data.js"></textarea>
-        <button class="btn btn-secondary" id="importBtn" style="margin-top:8px;">📥 Импортировать</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script id="site-data-script">
-window.SITE_DATA = {
-  channel: {
-    avatar: "",
-    name: "BLACK BOX",
-    description: "Независимый OSINT-проект Black Box.\nАнализ открытых источников, цифровой след, проверка информации и мониторинг событий без лишнего шума.",
-    accent: "#00ff9d"
-  },
-  sections: [
-    {
-      title: "О проекте",
-      content: "Black Box — площадка для работы с открытыми данными.\nМы собираем, проверяем и структурируем информацию из публичных источников, отслеживаем инциденты и делимся выводами."
-    },
-    {
-      title: "Правила",
-      content: "1. Уважайте участников и соблюдайте дисциплину.\n2. Без спама и непроверенных вбросов.\n3. Соблюдайте OPSEC и правила Telegram.\n4. Спорные ситуации передавайте в поддержку."
-    }
-  ],
-  pricing: [
-    { title: "Полный деанон личности", price: "10$", description: "Комплексный OSINT-разбор по открытым источникам и цифровым следам. Сроки и детали обсуждаются индивидуально." },
-    { title: "Админ в канале", price: "2$", description: "Получение прав администратора в указанном канале/чате. Быстро и конфиденциально." },
-    { title: "Реклама", price: "Договорная", description: "Размещение рекламных материалов в канале и чате. Цена и условия зависят от объёма и формата." }
-  ],
-  admins: [
-    { avatar: "", nickname: "Аномалия", description: "Администратор Black Box", link: "@osintbykm" },
-    { avatar: "", nickname: "manifest", description: "Администратор Black Box", link: "@tixub" },
-    { avatar: "", nickname: "skembler", description: "Администратор Black Box", link: "@skembler" },
-    { avatar: "", nickname: "човхуевич", description: "Администратор Black Box", link: "@traxalsia" },
-    { avatar: "", nickname: "skaz", description: "Администратор Black Box", link: "@scam2eu" },
-    { avatar: "", nickname: "екстази", description: "Администратор Black Box", link: "@hakelo" },
-    { avatar: "", nickname: "ментовский", description: "Администратор Black Box", link: "@swatrz" },
-    { avatar: "", nickname: "signal", description: "Администратор Black Box", link: "@tulhe" },
-    { avatar: "", nickname: "eclipc", description: "Администратор Black Box", link: "@fakegodeclips" },
-    { avatar: "", nickname: "валидация", description: "Администратор Black Box", link: "@allahvalidation" },
-    { avatar: "", nickname: "god", description: "Администратор Black Box", link: "@svatlles" },
-    { avatar: "", nickname: "anonfase", description: "Администратор Black Box", link: "@anonsface" },
-    { avatar: "", nickname: "мила мирная", description: "Администратор Black Box", link: "@zadeanonila" }
-  ],
-  links: {
-    channel: "https://t.me/your_channel",
-    chat: "https://t.me/your_chat",
-    support: "https://t.me/your_support"
-  }
-};
-</script>
-<script src="data.js" onerror="void 0"></script>
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c1a14;color:#00ff9d;border:1px solid rgba(0,255,157,.35);padding:10px 16px;border-radius:10px;font-size:.82rem;font-family:monospace;opacity:0;pointer-events:none;transition:opacity .25s;z-index:999;"></div>
 
 <script>
-(function() {
-  const DEFAULT_DATA = JSON.parse(JSON.stringify(window.SITE_DATA));
-  const STORAGE_KEY = 'blackbox_static_v1';
-
-  function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
-  function escA(s) { return (s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function tg(link) {
-    if (!link) return '';
-    link = link.trim();
-    if (/^https?:\/\//i.test(link)) return link;
-    return 'https://t.me/' + link.replace(/^@/, '');
-  }
-  function makeSvgAvatar(char) {
-    char = (char || '?')[0].toUpperCase();
-    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'>" +
-      "<rect width='200' height='200' fill='#0a1016'/>" +
-      "<circle cx='100' cy='100' r='86' fill='none' stroke='#00ff9d' stroke-opacity='.45' stroke-width='3' stroke-dasharray='6 6'/>" +
-      "<text x='100' y='128' font-size='82' text-anchor='middle' fill='#00ff9d' font-family='monospace' font-weight='700'>" + char + "</text></svg>";
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  }
-
-  let data;
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    data = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(window.SITE_DATA || DEFAULT_DATA));
-  } catch(e) {
-    data = JSON.parse(JSON.stringify(window.SITE_DATA || DEFAULT_DATA));
-  }
-
-  function toast(msg) {
-    try {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 1800);
-    } catch(_) {}
-  }
-  window.copyHandle = async function(handle) {
-    const text = (handle || '').trim();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('Скопировано: ' + text);
-    } catch(e) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('Скопировано: ' + text); } catch(_) {}
-      ta.remove();
-    }
+// Копирование @юзернейма
+window.copyHandle = async function(handle) {
+  const text = (handle || '').trim();
+  if (!text) return;
+  const toast = document.getElementById('toast');
+  const show = msg => {
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => toast.style.opacity = '0', 1600);
   };
+  try {
+    await navigator.clipboard.writeText(text);
+    show('Скопировано: ' + text);
+  } catch(e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); show('Скопировано: ' + text); } catch(_) {}
+    ta.remove();
+  }
+};
 
-  // Поиск по уже вшитым карточкам (работает даже без полной перерисовки)
-  const searchInput = document.getElementById('adminSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      document.querySelectorAll('#adminsGrid .admin-card').forEach(card => {
-        const hay = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
-        card.style.display = (!q || hay.includes(q)) ? '' : 'none';
-      });
-    });
+// Поиск по админам
+document.getElementById('adminSearch').addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  document.querySelectorAll('#adminsGrid .admin-card').forEach(card => {
+    const hay = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
+    card.style.display = (!q || hay.includes(q)) ? '' : 'none';
+  });
+});
+
+// Фоновый цифровой дождь и частицы
+(function initFX() {
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let cols, drops, particles;
+  const glyphs = '01#@$%&/\\<>{}[]+=';
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const step = 26;
+    cols = Math.floor(window.innerWidth / step) + 1;
+    drops = Array.from({ length: cols }, () => Math.random() * -100);
+    particles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.8 + 0.6,
+      vy: Math.random() * 0.6 + 0.25,
+      vx: (Math.random() - 0.5) * 0.25,
+      a: Math.random() * 0.45 + 0.15
+    }));
   }
 
-  // Если скрипты работают — синхронизируем сохранённые данные с DOM
-  try {
-    const av = document.getElementById('channelAvatar');
-    if (av) {
-      if (data.channel.avatar) {
-        av.src = data.channel.avatar;
-        av.onerror = () => { av.src = makeSvgAvatar('B'); };
-      } else {
-        av.src = makeSvgAvatar('B');
-      }
-    }
-    const desc = document.getElementById('channelDescription');
-    if (desc) desc.textContent = data.channel.description || '';
+  function draw() {
+    const cw = window.innerWidth, ch = window.innerHeight;
+    ctx.clearRect(0, 0, cw, ch);
 
-    const linksEl = document.getElementById('links');
-    if (linksEl && data.links) {
-      linksEl.innerHTML = '';
-      if (data.links.channel) linksEl.innerHTML += `<a class="link-btn" href="${escA(tg(data.links.channel))}" target="_blank" rel="noopener">Канал</a>`;
-      if (data.links.chat) linksEl.innerHTML += `<a class="link-btn chat" href="${escA(tg(data.links.chat))}" target="_blank" rel="noopener">Чат</a>`;
-      if (data.links.support) linksEl.innerHTML += `<a class="link-btn support" href="${escA(tg(data.links.support))}" target="_blank" rel="noopener">Поддержка</a>`;
+    ctx.font = '13px JetBrains Mono, monospace';
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00ff9d';
+
+    for (let i = 0; i < cols; i++) {
+      const x = i * 26;
+      const y = drops[i] * 22;
+      const chSym = glyphs[Math.floor(Math.random() * glyphs.length)];
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.14 + Math.random() * 0.16;
+      ctx.fillText(chSym, x, y);
+      drops[i] += 0.42 + Math.random() * 0.15;
+      if (y > ch + 40 && Math.random() > 0.96) drops[i] = -2;
     }
-    const yr = document.getElementById('year');
-    if (yr) yr.textContent = new Date().getFullYear();
-  } catch(e) {}
+
+    for (const p of particles) {
+      p.y += p.vy;
+      p.x += p.vx;
+      if (p.y > ch + 10) { p.y = -10; p.x = Math.random() * cw; }
+      if (p.x < -10) p.x = cw + 10;
+      if (p.x > cw + 10) p.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = p.a;
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  draw();
 })();
 </script>
 </body>
-  </html>
+        </html>
