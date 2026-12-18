@@ -564,7 +564,7 @@ body.owner-mode img[data-av-key] {
 <!-- Секретная панель владельца (появляется только по #edit) -->
 <div id="ownerBar">
   <div class="ob-title">🔧 РЕЖИМ ВЛАДЕЛЬЦА: нажмите на любую аватарку, чтобы выбрать фото с телефона</div>
-  <div>Фото сожмутся автоматически. Потом скачайте <b>index.html (с фото внутри)</b> и загрузите его в GitHub. Файл <b>avatars.js</b> можно скачать как резервную копию.</div>
+  <div>Фото сожмутся автоматически. Потом скачайте <b>index.html (с фото внутри)</b> и загрузите его в GitHub/Netlify. Файл <b>avatars.js</b> можно скачать как резервную копию.</div>
   <div class="ob-actions">
     <button type="button" id="btnDownloadHtml">🌐 Скачать index.html (с фото)</button>
     <button type="button" id="btnDownloadAvatars">💾 Скачать avatars.js</button>
@@ -595,7 +595,7 @@ body.owner-mode img[data-av-key] {
         </p>
       </div>
 
-      <!-- Горящая дверь + человечек. Красная огненная аура возвращена. -->
+      <!-- Горящая дверь + человечек. Красная огненная аура -->
       <div class="sketch-wrap">
         <svg class="sketch-svg" viewBox="0 0 430 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sketchTitle sketchDesc">
           <title id="sketchTitle">Поджог двери</title>
@@ -769,16 +769,16 @@ body.owner-mode img[data-av-key] {
       <a class="nav-card" href="https://t.me/osintbykm" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="nav-card-top"><span>ПОДДЕРЖКА</span><span>Владелец</span></div>
-          <h3>Связь с владельцем @osintbykm</h3>
+          <h3>Связь с владельцем</h3>
           <p>Заказ услуг, вопросы по проекту, спорные ситуации и верификация.</p>
         </div>
-        <span class="nav-card-go">Написать @osintbykm →</span>
+        <span class="nav-card-go">Написать владельцу →</span>
       </a>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="stat-value">1</div><div class="stat-label">Владелец</div></div>
-      <div class="stat"><div class="stat-value" id="adminsStat">13</div><div class="stat-label">Админов</div></div>
+      <div class="stat"><div class="stat-value" id="adminsStat">12</div><div class="stat-label">Админов</div></div>
       <div class="stat"><div class="stat-value">4</div><div class="stat-label">Услуги</div></div>
       <div class="stat"><div class="stat-value">24/7</div><div class="stat-label">Приём заявок</div></div>
     </div>
@@ -832,7 +832,7 @@ body.owner-mode img[data-av-key] {
       <div>
         <div class="strip-tag" style="margin-bottom:4px;">УСЛОВИЯ РАБОТЫ</div>
         <div style="color:var(--text-dim);font-size:0.92rem;">
-          Все заказы принимаются только через владельца <b style="color:#fff;">@osintbykm</b>. Предоплата и детали — после короткого брифа в личных сообщениях.
+          Все заказы принимаются только через владельца. Предоплата и детали — после короткого брифа в личных сообщениях.
         </div>
       </div>
     </div>
@@ -842,7 +842,7 @@ body.owner-mode img[data-av-key] {
   <section id="view-admins" class="view">
     <div class="section-header">
       <h2><span>Состав проекта</span></h2>
-      <div class="sub" id="adminsCount">14 участников</div>
+      <div class="sub" id="adminsCount">13 участников</div>
     </div>
 
     <!-- Владелец -->
@@ -1099,25 +1099,6 @@ body.owner-mode img[data-av-key] {
         <div class="admin-actions">
           <a class="admin-link" href="https://t.me/foundrylabs" target="_blank" rel="noopener noreferrer">✈ @foundrylabs</a>
           <button class="copy-btn" type="button" data-copy="@foundrylabs" aria-label="Копировать @foundrylabs">📋</button>
-        </div>
-      </div>
-
-      <!-- trace -->
-      <div class="admin-card" data-search="trace @traceful">
-        <div class="admin-avatar-wrap"><div class="admin-ring"></div>
-          <img class="admin-avatar"
-            data-av-key="traceful"
-            src="traceful.jpg"
-            loading="lazy" decoding="async"
-            data-fallback="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23120202'/%3E%3Ccircle cx='100' cy='100' r='86' fill='none' stroke='%23ff1e1e' stroke-opacity='.55' stroke-width='3' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='128' font-size='82' text-anchor='middle' fill='%23ff2e2e' font-family='monospace' font-weight='700'%3ET%3C/text%3E%3C/svg%3E"
-            onerror="this.onerror=null;this.src=this.dataset.fallback;"
-            alt="trace">
-        </div>
-        <div class="admin-nickname">trace</div>
-        <div class="admin-desc">Администратор Black Box</div>
-        <div class="admin-actions">
-          <a class="admin-link" href="https://t.me/traceful" target="_blank" rel="noopener noreferrer">✈ @traceful</a>
-          <button class="copy-btn" type="button" data-copy="@traceful" aria-label="Копировать @traceful">📋</button>
         </div>
       </div>
 
@@ -1421,4 +1402,4 @@ document.getElementById('btnExitOwner').addEventListener('click', () => {
 })();
 </script>
 </body>
-              </html>
+  </html>
